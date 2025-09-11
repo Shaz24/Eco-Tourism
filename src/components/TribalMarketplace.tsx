@@ -8,6 +8,7 @@ import tribalCrafts from "@/assets/tribal-crafts.jpg";
 const TribalMarketplace = () => {
   const [cart, setCart] = useState([]);
   const [favorites, setFavorites] = useState([]);
+  const [showAllProducts, setShowAllProducts] = useState(false);
 
   const categories = [
     { id: "all", name: "All Items", count: 15 },
@@ -320,10 +321,10 @@ const TribalMarketplace = () => {
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.map((product, index) => (
+          {products.slice(0, showAllProducts ? products.length : 8).map((product, index) => (
             <Card 
               key={product.id}
-              className="group hover:shadow-cultural transition-all duration-500 overflow-hidden bg-card border-0 hover:scale-105"
+              className="group hover:shadow-cultural transition-all duration-500 overflow-hidden bg-card border-0 hover:scale-105 animate-fade-in"
               style={{ animationDelay: `${index * 150}ms` }}
             >
               {/* Product Image */}
@@ -439,10 +440,10 @@ const TribalMarketplace = () => {
           <Button 
             variant="outline" 
             size="lg" 
-            className="hover:bg-cultural hover:text-cultural-foreground"
-            onClick={() => window.location.href = '/marketplace'}
+            className="hover:bg-cultural hover:text-cultural-foreground transition-all duration-300"
+            onClick={() => setShowAllProducts(!showAllProducts)}
           >
-            View All Products
+            {showAllProducts ? 'Show Less Products' : 'View All Products'}
           </Button>
         </div>
       </div>
