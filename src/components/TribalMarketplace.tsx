@@ -436,7 +436,12 @@ const TribalMarketplace = () => {
 
         {/* View All Button */}
         <div className="text-center mt-12">
-          <Button variant="outline" size="lg" className="hover:bg-cultural hover:text-cultural-foreground">
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="hover:bg-cultural hover:text-cultural-foreground"
+            onClick={() => window.location.href = '/marketplace'}
+          >
             View All Products
           </Button>
         </div>
