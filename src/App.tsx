@@ -14,6 +14,7 @@ import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import VerificationDemo from "./pages/VerificationDemo";
 import Booking from "./pages/Booking";
+import TourismAssistant from "./pages/TourismAssistant";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/homestays" element={<Homestays />} />
           <Route path="/homestay-booking" element={<HomestayBooking />} />
           <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/tourism-assistant" element={<TourismAssistant />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/payment" element={<Payment />} />
           <Route path="/admin" element={<Admin />} />
